@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>CharacterGPT</h1>
+
+  <section>
+    <h2>アシスタントアイコン</h2>
+    <div class="preview-area">
+      <img id="icon-preview" class="preview-img" style="display:none" alt="Icon preview">
+      <div id="icon-placeholder" class="placeholder">未設定</div>
+    </div>
+    <div class="controls">
+      <label class="file-label">
+        画像を選択
+        <input type="file" id="icon-input" accept="image/*">
+      </label>
+      <button id="icon-clear" class="btn-clear" disabled>クリア</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>吹き出しカラー</h2>
+    <div id="preset-list" class="preset-list"></div>
+  </section>
+
+  <section>
+    <h2>背景画像</h2>
+    <div class="preview-area preview-area--bg">
+      <img id="bg-preview" class="preview-img preview-img--bg" style="display:none" alt="Background preview">
+      <div id="bg-placeholder" class="placeholder">未設定</div>
+    </div>
+    <div class="controls">
+      <label class="file-label">
+        画像を選択
+        <input type="file" id="bg-input" accept="image/*">
+      </label>
+      <button id="bg-clear" class="btn-clear" disabled>クリア</button>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

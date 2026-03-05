@@ -1,0 +1,77 @@
+/* === Bubble layout wrapper === */
+.cgpt-bubble-wrapper {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  padding: 8px 0 !important;
+}
+
+/* === Custom assistant icon === */
+.cgpt-custom-icon {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  pointer-events: none;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* === Speech bubble (color driven by CSS custom properties) === */
+:root {
+  --cgpt-bubble-bg: #f0f0f0;
+  --cgpt-bubble-color: #1a1a1a;
+}
+
+.cgpt-bubble {
+  position: relative;
+  background: var(--cgpt-bubble-bg);
+  color: var(--cgpt-bubble-color);
+  border-radius: 16px;
+  padding: 12px 16px;
+  max-width: calc(100% - 68px);
+  flex: 1;
+  min-width: 0;
+}
+
+/* Override text color inside bubble for all nested elements */
+.cgpt-bubble * {
+  color: inherit !important;
+}
+
+/* Bubble tail (triangle pointing left toward icon) */
+.cgpt-bubble::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 18px;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-right: 8px solid var(--cgpt-bubble-bg);
+}
+
+/* Hide default avatar when custom icon is present */
+[data-message-author-role="assistant"]:has(.cgpt-custom-icon) .gizmo-shadow-stroke,
+[data-message-author-role="assistant"]:has(.cgpt-custom-icon) .gizmo-bot-avatar,
+[data-message-author-role="assistant"]:has(.cgpt-custom-icon) > div:first-child > div:first-child > div:first-child img:not(.cgpt-custom-icon) {
+  display: none !important;
+}
+
+/* Hide original inner padding/layout that ChatGPT applies */
+.cgpt-bubble-wrapper [data-message-author-role="assistant"] > div:not(.cgpt-bubble-wrapper) {
+  padding: 0 !important;
+}
+
+/* === Background image === */
+main.cgpt-has-bg {
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* Background image active: bubble uses same custom property colors */
